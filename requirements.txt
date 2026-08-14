@@ -1,0 +1,7 @@
+# Escape from Syntax Castle - Dependencies
+#
+# This project has been migrated to PyScript and runs entirely in the browser.
+# It relies solely on the Python Standard Library (e.g., ast, re, time) and 
+# Pyodide/PyScript native modules.
+#
+# No external pip packages (like pygame or colorama) are required for this deployment!

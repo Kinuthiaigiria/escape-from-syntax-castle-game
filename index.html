@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Escape from Syntax Castle</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    <div id="game-container">
+        <div id="game-canvas">
+            <div id="progression-track">
+                <div class="node" id="node-0"></div>
+                <div class="node" id="node-1"></div>
+                <div class="node" id="node-2"></div>
+                <div class="node" id="node-3"></div>
+                <div class="node" id="node-4"></div>
+                <div class="node" id="node-5"></div>
+                <div class="node" id="node-6"></div>
+                <div class="node" id="node-7"></div>
+                <div class="node" id="node-8"></div>
+                <div class="node" id="node-9"></div>
+                <div id="player-avatar">🧙‍♂️</div>
+            </div>
+        </div>
+        <div id="terminal">
+            <div id="output"></div>
+            <div id="input-area">
+                <span id="prompt">&gt;</span>
+                <input type="text" id="user-input" autocomplete="off" autofocus />
+            </div>
+        </div>
+    </div>
+    
+    <py-config>
+        {
+            "fetch": [
+                {"files": ["./models.py", "./levels.py", "./utils.py"]}
+            ]
+        }
+    </py-config>
+    
+    <script type="py" src="./main.py"></script>
+    <script src="./main.js"></script>
+</body>
+</html>

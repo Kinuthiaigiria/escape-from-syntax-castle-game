@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
+
+body {
+    background-color: #0d0d0d;
+    color: #00ff00;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden; /* CRT overlay covers everything */
+}
+
+/* CRT Scanline Overlay */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    z-index: 999;
+    pointer-events: none; /* Allows clicking through the overlay */
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+#game-canvas {
+    height: 40%;
+    width: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 49px,
+        rgba(0, 255, 0, 0.1) 49px,
+        rgba(0, 255, 0, 0.1) 50px
+    ),
+    repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 49px,
+        rgba(0, 255, 0, 0.1) 49px,
+        rgba(0, 255, 0, 0.1) 50px
+    );
+    background-color: #050505;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #33ff33;
+    z-index: 10;
+}
+
+#progression-track {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    position: relative;
+}
+
+.node {
+    width: 20px;
+    height: 20px;
+    background-color: #1a1a1a;
+    border: 2px solid #33ff33;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+#player-avatar {
+    font-size: 40px;
+    position: absolute;
+    top: -45px;
+    left: 0;
+    transition: left 0.8s ease-in-out, transform 0.8s ease-in-out;
+    text-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
+    transform: translateX(-25%); /* center over node visually */
+}
+
+.error-shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    filter: hue-rotate(-90deg) brightness(2) drop-shadow(0 0 15px red);
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-2px, 0, 0) translateX(-25%); }
+    20%, 80% { transform: translate3d(3px, 0, 0) translateX(-25%); }
+    30%, 50%, 70% { transform: translate3d(-5px, 0, 0) translateX(-25%); }
+    40%, 60% { transform: translate3d(5px, 0, 0) translateX(-25%); }
+}
+
+#terminal {
+    width: 100%;
+    height: 60%;
+    background-color: rgba(10, 10, 10, 0.85);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10; /* Above the background but below CRT if desired, here below CRT */
+}
+
+#output {
+    flex-grow: 1;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    line-height: 1.4;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.4);
+}
+
+#input-area {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    border-top: 1px dashed #33ff33;
+    padding-top: 15px;
+}
+
+#prompt {
+    margin-right: 15px;
+    font-weight: bold;
+    font-size: 18px;
+    color: #00ff00;
+    text-shadow: 0 0 8px #00ff00;
+}
+
+#user-input {
+    flex-grow: 1;
+    background-color: transparent;
+    border: none;
+    color: #00ff00;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 18px;
+    outline: none;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: #0d0d0d;
+    border-left: 1px solid #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border-radius: 4px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #33ff33;
+}
+
+/* Text Colors with Glow Effects */
+.text-cyan { 
+    color: #00ffff; 
+    text-shadow: 0 0 6px rgba(0, 255, 255, 0.6);
+}
+.text-green { 
+    color: #33ff33; 
+    text-shadow: 0 0 6px rgba(51, 255, 51, 0.6);
+}
+.text-magenta { 
+    color: #ff00ff; 
+    text-shadow: 0 0 6px rgba(255, 0, 255, 0.6);
+}
+.text-yellow { 
+    color: #ffff00; 
+    text-shadow: 0 0 6px rgba(255, 255, 0, 0.6);
+}
+.text-red { 
+    color: #ff3333; 
+    text-shadow: 0 0 6px rgba(255, 51, 51, 0.6);
+}
